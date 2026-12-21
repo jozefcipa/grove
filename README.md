@@ -8,11 +8,17 @@
 
 ## Why
 
-AI coding agents write the code and commit it, and you often run several of them in parallel, each in its own git worktree. What's left for you is the review.
+AI coding agents **write the code and commit it**, and you often run several of them in parallel, each in its own `git worktree`. What's left for you is **the review**.
 
-Grove doesn't try to replace your agents or your editor. It sits next to them and does one job: showing you, across every worktree, what changed and what was committed, so you can review it before it moves on.
+Grove doesn't replace your agents or your editor. It sits next to them and does one job:
 
-Sourcetree is great for reviewing changes, but it doesn't support worktrees natively. Grove has a UI inspired by Sourcetree and picks up every worktree on its own, with nothing extra to set up. When an agent creates or removes a worktree, it appears in or disappears from the sidebar.
+> **Show you, across every worktree, what changed and what was committed, so you can review it before it moves on.**
+
+[Sourcetree](https://www.sourcetreeapp.com/) is great for reviewing changes, but it **doesn't support worktrees natively**. Grove has a UI inspired by Sourcetree and:
+
+- picks up **every worktree on its own**, with nothing extra to set up
+- shows worktrees as **agents create or remove them**, no restart needed
+- stays **read-mostly**: it stages, but never commits, pushes or pulls
 
 ## Features
 
@@ -28,7 +34,27 @@ Sourcetree is great for reviewing changes, but it doesn't support worktrees nati
 
 ## Install
 
-Requires macOS 15 and the Xcode command line tools.
+Requires macOS 15 on Apple Silicon.
+
+### Download
+
+1. Download `Grove.zip` from [Releases](https://github.com/jozefcipa/grove/releases/latest), unzip it and move `Grove.app` to `/Applications`.
+2. Grove isn't notarized, so clear the quarantine flag before the first launch:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Grove.app
+   ```
+
+3. Optional, the `grove` terminal command:
+
+   ```sh
+   curl -fsSL https://github.com/jozefcipa/grove/releases/latest/download/grove -o /opt/homebrew/bin/grove
+   chmod +x /opt/homebrew/bin/grove
+   ```
+
+### Build it yourself
+
+Requires the Xcode command line tools.
 
 ```sh
 git clone https://github.com/jozefcipa/grove.git && cd grove
