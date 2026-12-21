@@ -1,14 +1,16 @@
 import Foundation
 
-/// A row of the history list: the uncommitted "New changes" on top, then commits, newest first.
+/// A row of the history list: the "Changes" row on top, then commits, newest first.
 enum HistoryRow: Equatable {
   case newChanges(fileCount: Int)
   case commit(Commit)
 
+  static let changesKey = "new-changes"
+
   /// Stable across reloads, so the selection survives rows appearing above it.
   var key: String {
     switch self {
-    case .newChanges: return "new-changes"
+    case .newChanges: return Self.changesKey
     case .commit(let commit): return commit.sha
     }
   }

@@ -84,20 +84,20 @@ final class CommitRowView: NSTableCellView {
     }
   }
 
-  /// The uncommitted state of the workspace: a highlight pill plus the number of files.
+  /// The uncommitted state of the workspace: a highlight pill (grey when clean) plus the number of files.
   private func drawNewChanges(_ count: Int, selected: Bool) {
     let attributes: [NSAttributedString.Key: Any] = [
       .font: NSFont.systemFont(ofSize: 12, weight: .semibold),
-      .foregroundColor: selected ? NSColor.alternateSelectedControlTextColor : Theme.onHighlight,
+      .foregroundColor: selected ? NSColor.alternateSelectedControlTextColor : (count == 0 ? .secondaryLabelColor : Theme.onHighlight),
     ]
-    let label = "New changes" as NSString
+    let label = "Changes" as NSString
     let size = label.size(withAttributes: attributes)
     let pill = NSRect(x: 12, y: (bounds.height - 20) / 2, width: size.width + 18, height: 20)
-    (selected ? NSColor.white.withAlphaComponent(0.25) : Theme.highlight).setFill()
+    (selected ? NSColor.white.withAlphaComponent(0.25) : (count == 0 ? NSColor.labelColor.withAlphaComponent(0.1) : Theme.highlight)).setFill()
     NSBezierPath(roundedRect: pill, xRadius: 10, yRadius: 10).fill()
     label.draw(at: NSPoint(x: pill.minX + 9, y: pill.midY - size.height / 2), withAttributes: attributes)
 
-    let detail = "\(count) file\(count == 1 ? "" : "s") not committed"
+    let detail = count == 0 ? "Nothing to commit" : "\(count) file\(count == 1 ? "" : "s") not committed"
     drawText(
       detail, in: NSRect(x: pill.maxX + 10, y: 0, width: max(0, bounds.width - pill.maxX - 22), height: bounds.height),
       font: .systemFont(ofSize: 12), color: selected ? .alternateSelectedControlTextColor : .secondaryLabelColor)

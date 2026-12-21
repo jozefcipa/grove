@@ -100,7 +100,7 @@ final class DetailViewController: NSSplitViewController {
     diff.setPath(current)
     guard let change = current else {
       diff.hunkActionTitle = nil
-      diff.show(nil, placeholder: "Select a file to see its changes")
+      diff.show(nil, placeholder: status.staged.isEmpty && status.unstaged.isEmpty ? "Nothing to commit" : "Select a file to see its changes")
       return
     }
     currentIndex = (status.staged + status.unstaged).firstIndex { $0.id == change.id } ?? currentIndex
