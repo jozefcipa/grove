@@ -4,20 +4,39 @@ import AppKit
 final class PathBarView: NSView {
   static let height: CGFloat = 30
   private let label = NSTextField(labelWithString: "")
+  private let scroll = NSScrollView()
+  private let content = FlippedView()
 
   var change: FileChange? {
-    didSet { label.attributedStringValue = change.map(Self.title) ?? NSAttributedString() }
+    didSet {
+      label.attributedStringValue = change.map(Self.title) ?? NSAttributedString()
+      // Full-length label inside a scroll view: a long path scrolls sideways instead of widening the pane.
+      label.sizeToFit()
+      let height = Self.height - 1
+      label.frame.origin = NSPoint(x: 0, y: ((height - label.frame.height) / 2).rounded())
+      content.frame = NSRect(x: 0, y: 0, width: label.frame.width, height: height)
+      content.scroll(.zero)
+    }
   }
 
   override init(frame: NSRect) {
     super.init(frame: frame)
-    label.lineBreakMode = .byTruncatingMiddle
-    label.translatesAutoresizingMaskIntoConstraints = false
-    addSubview(label)
+    label.lineBreakMode = .byClipping
+    label.maximumNumberOfLines = 1
+    content.addSubview(label)
+    scroll.documentView = content
+    scroll.drawsBackground = false
+    scroll.hasHorizontalScroller = true
+    scroll.autohidesScrollers = true
+    scroll.scrollerStyle = .overlay
+    scroll.verticalScrollElasticity = .none
+    scroll.translatesAutoresizingMaskIntoConstraints = false
+    addSubview(scroll)
     NSLayoutConstraint.activate([
-      label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
-      label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
-      label.centerYAnchor.constraint(equalTo: centerYAnchor),
+      scroll.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
+      scroll.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
+      scroll.topAnchor.constraint(equalTo: topAnchor),
+      scroll.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -1),  // keep the separator line
     ])
   }
 
@@ -50,4 +69,8 @@ final class PathBarView: NSView {
     append(path: change.path)
     return text
   }
+}
+
+private final class FlippedView: NSView {
+  override var isFlipped: Bool { true }
 }
