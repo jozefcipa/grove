@@ -2,13 +2,17 @@
 
 <h1 align="center">Grove</h1>
 
-<p align="center">A small, fast, native macOS app to see every git worktree of a repo at a glance.</p>
+<p align="center">The review companion for AI coding agents.<br>A small, fast, native macOS app that shows every git worktree your agents are working in, so you can see what they changed at a glance.</p>
 
 ![Grove](docs/screenshot.png)
 
 ## Why
 
-AI agents already write the code and commit it, often in several worktrees at once. You still want to review what they did. Sourcetree is great for that, but it doesn't support worktrees natively. Grove has a UI inspired by Sourcetree and shows every worktree out of the box, with nothing extra to set up.
+AI coding agents write the code and commit it, and you often run several of them in parallel, each in its own git worktree. What's left for you is the review.
+
+Grove doesn't try to replace your agents or your editor. It sits next to them and does one job: showing you, across every worktree, what changed and what was committed, so you can review it before it moves on.
+
+Sourcetree is great for reviewing changes, but it doesn't support worktrees natively. Grove has a UI inspired by Sourcetree and picks up every worktree on its own, with nothing extra to set up. When an agent creates or removes a worktree, it appears in or disappears from the sidebar.
 
 ## Features
 
@@ -27,12 +31,12 @@ AI agents already write the code and commit it, often in several worktrees at on
 Requires macOS 15 and the Xcode command line tools.
 
 ```sh
-git clone <this repo> && cd grove
-./Scripts/build-app.sh     # builds, installs /Applications/Grove.app, links `grove` into your PATH
+git clone https://github.com/jozefcipa/grove.git && cd grove
+make build     # builds, installs /Applications/Grove.app, symlinks `grove` onto your PATH
 grove ~/code/my-repo
 ```
 
-Run the tests with `./Scripts/test.sh`.
+Run the tests with `make test`.
 
 ## Settings
 
