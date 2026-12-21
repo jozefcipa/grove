@@ -2,9 +2,13 @@
 
 <h1 align="center">Grove</h1>
 
-<p align="center">A small, fast, native macOS app to see every git worktree of a repo at a glance — and stage what you like.<br>No commit, push or pull. Just the diff.</p>
+<p align="center">A small, fast, native macOS app to see every git worktree of a repo at a glance.</p>
 
 ![Grove](docs/screenshot.png)
+
+## Why
+
+AI agents already write the code and commit it, often in several worktrees at once. You still want to review what they did. Sourcetree is great for that, but it doesn't support worktrees natively. Grove has a UI inspired by Sourcetree and shows every worktree out of the box, with nothing extra to set up.
 
 ## Features
 
